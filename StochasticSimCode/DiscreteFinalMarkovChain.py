@@ -1,6 +1,7 @@
 import networkx as nx
 import matplotlib.animation
 import matplotlib.pyplot as plt
+from matplotlib.animation import PillowWriter
 import numpy as np
 import random
 from itertools import chain
@@ -14,12 +15,24 @@ def simulateMarkovChain(digraph, numSteps, numUsers, transitionMatrix, visualize
     # Make list of zeroes to hold all nodes
     nodesList = list(range(0, len(transitionMatrix[0])))
 
+    # Pre-fill positionHistory with random starting positions for the users
+    initPositions = [
+        random.randint(0, len(nodesList) - 1)
+        for i in range(numUsers)
+    ]
+
+    for i in range(numUsers):
+        positionHistory[i][0] = initPositions[i]
+
     # For every step, for every node, choose a random node to go next to using the transition matrix and current position
     for j in range(numSteps):
         for i in range(numUsers):
             currNode = positionHistory[i][j]
             possibleMoves = transitionMatrix[currNode]
-            nextNode = random.choices(nodesList, weights=possibleMoves, k=1)[0]
+            if sum(possibleMoves) == 0:
+                nextNode = currNode  # Stay at the current node
+            else:
+                nextNode = random.choices(nodesList, weights=possibleMoves, k=1)[0]
             positionHistory[i][j+1] = nextNode
 
     # Call animator
@@ -42,15 +55,20 @@ def visualizeAnim(digraph, positionHistory, numUsers, numSteps):
     # Draw graph nodes and edges with the calculated coordinates
     nx.draw_networkx(digraph, pos=nodeCoords, arrows=True, with_labels=True, ax=ax)
 
-
     # Define initial position vector
-    initPosList = [0 for j in range(numUsers)]
+    initCoords = np.array([nodeCoords[0] for j in range(numUsers)])
 
     # Make colormap
     colors = plt.get_cmap("tab20")(np.linspace(0, 1, numUsers))
 
     # Make scatter variable to update every frame with user positions
-    userDots = ax.scatter(x=initPosList, y=initPosList, c=colors)
+    userDots = ax.scatter(
+        initCoords[:, 0],
+        initCoords[:, 1],
+        c=colors,
+        s=100,
+        zorder=5
+    )
 
     # Function to update animation given a frame (step) to update to
     def updateAnimation(frame):
@@ -71,10 +89,13 @@ def visualizeAnim(digraph, positionHistory, numUsers, numSteps):
         fig,
         updateAnimation,
         frames=range(numSteps + 1),
-        interval=10,
-        blit=True,
+        interval=100,
+        blit=False,
         repeat=False
     )
+
+    # Uncomment to save GIF
+    # anim.save("UserGIFNoTP.gif", writer=PillowWriter(fps=20))
 
     # Display
     plt.show()
@@ -92,7 +113,7 @@ def visualizeGrh(positionHistory, numSteps, numUsers, numNodes):
         node_time[node] = float(count[node]) / float(total_user_time)
 
     # Plot nodes vs time spent on nodes
-    plt.plot(list(range(numNodes)), node_time)
+    plt.bar(list(range(numNodes)), node_time)
     plt.title("Share of User Time per Node")
     plt.xlabel("Node Number")
     plt.ylabel("Share of Total Time as Percent")
