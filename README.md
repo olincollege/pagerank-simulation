@@ -1,7 +1,7 @@
 # Simulation and Analysis of the PageRank Algorithm
 For this project, we learned about Google's PageRank algorithm, created simulations to model the flow of users through an internet, and learned about the linear algebra and graph theory that make the algorithm work. Our research includes general learnings about the PageRank algorithm, teleportation/damping as a solution to issues with the baseline PageRank algorith, the Perron-Frobenius theorem, convergence and stabilty of Markov Chains, and methods for determining a graph's strongly connected components.
 
-The root `/` directory contains this README overview document, a slideshow briefly showing our results, and a bibliography citing the sources we used for this project.
+The root `/` directory contains this README overview document, a slideshow briefly showing our results, and a bibliography citing the sources we used for this project. Note that we did not include an initial draft of our slideshow because we did not use generative AI for any part of the presentation.
 
 - All of the code we wrote for this project is in the `/Code/` directory, and all is written in Python.
   - `/Code/Markov Simulation/` contains an algorithm for simulating an internet as a Markov Chain, as well as a function to plot the results and a main function with an example.
