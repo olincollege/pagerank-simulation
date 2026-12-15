@@ -39,6 +39,9 @@ def main():
     pageranks = run_markov_chain(google, 30)
     pageranks_small = run_markov_chain(google_small, 30)
 
+    print(pageranks[:,pageranks.shape[1]-1])
+    print(pageranks_small[:,pageranks_small.shape[1]-1])
+
     # create and save a figure showing the simulation of the larger graph
     plt.figure()
     for i in range(len(google)):
@@ -47,7 +50,7 @@ def main():
     plt.xlabel('Iteration')
     plt.ylabel('PageRank')
     plt.title(f'PageRank Markov Chain at alpha={alpha}')
-    plt.savefig(f'../graphs/pagerank_sim_{int(alpha*100)}.png')
+    plt.savefig(f'../Graphics/Markov Simulation/pagerank_sim_{int(alpha*100)}.png')
 
     # create and save a figure showing the simulation of the smaller graph
     plt.figure()
@@ -57,7 +60,7 @@ def main():
     plt.xlabel('Iteration')
     plt.ylabel('PageRank')
     plt.title(f'PageRank Markov Chain at alpha={alpha}')
-    plt.savefig(f'../graphs/pagerank_sim_{int(alpha*100)}_small.png')
+    plt.savefig(f'../Graphics/Markov Simulation/pagerank_sim_{int(alpha*100)}_small.png')
 
 
 def make_google_matrix(adjacencies, alpha=0.85):
